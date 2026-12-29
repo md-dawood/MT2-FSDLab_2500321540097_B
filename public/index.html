@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSD Experiments 1 and 3</title>
+    <style>
+      body {
+        max-width: 700px;
+        margin: 60px auto;
+        font-family: Arial, sans-serif;
+        text-align: center;
+      }
+
+      button {
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+
+      #result {
+        margin-top: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Experiment 1</h1>
+    <p>Simple Express server using the HTTP server and fs module.</p>
+    <button id="messageButton" type="button">Call API</button>
+    <div id="result"></div>
+
+    <h2>Experiment 3: GraphQL API</h2>
+    <p>Send a POST request to <code>/graphql</code> with this JSON body:</p>
+    <pre>{"query":"{ books { id title author } }"}</pre>
+
+    <script>
+      document.getElementById("messageButton").addEventListener("click", async () => {
+        const response = await fetch("/api/message");
+        const data = await response.json();
+        document.getElementById("result").textContent =
+          data.message + " (Experiment " + data.experiment + ")";
+      });
+    </script>
+  </body>
+</html>

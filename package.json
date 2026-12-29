@@ -1,0 +1,13 @@
+{
+  "name": "fsd-experiments",
+  "version": "1.0.0",
+  "description": "FSD experiments using Express, fs, and GraphQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "graphql": "^17.2.0"
+  }
+}
